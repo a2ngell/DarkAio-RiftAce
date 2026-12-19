@@ -2,9 +2,9 @@
 
 # Katarina
 
-🔴 **Not playable**　·　**50% complete**　·　5 of 10 steps
+🔴 **Not playable**
 
-Do not use this champion in the current release. An update is planned.
+Unavailable in this release. An update is planned.
 
 [Check all champion statuses](../README.md#champions)
 

@@ -3,7 +3,6 @@ on:
   push:
     branches: [main]
     paths:
-      - catalog.json
       - builds/**
       - assets/**
       - .github/**
@@ -57,26 +56,10 @@ on:
         type: choice
         options:
           - Keep current
-          - Not recommended
+          - Complete
+          - Playable
+          - In development
           - Not playable
-          - Preview
-          - Ready
-      completion:
-        description: "Current update completion (%)"
-        type: choice
-        options:
-          - Keep current
-          - '0'
-          - '10'
-          - '20'
-          - '30'
-          - '40'
-          - '50'
-          - '60'
-          - '70'
-          - '80'
-          - '90'
-          - '100'
 permissions:
   contents: write
 concurrency:
@@ -96,8 +79,7 @@ jobs:
           KIND: ${{ inputs.kind }}
           NOTE: ${{ inputs.note }}
           STATE: ${{ inputs.state }}
-          COMPLETION: ${{ inputs.completion }}
-        run: python3 -B .github/update.py --note "$WHO" "$KIND" "$NOTE" --state "$STATE" --completion "$COMPLETION"
+        run: python3 -B .github/update.py --note "$WHO" "$KIND" "$NOTE" --state "$STATE"
       - name: Validate notes and render champion pages
         run: |
           python3 -B .github/render.py
@@ -105,7 +87,7 @@ jobs:
           node --check .github/site/hunter.js
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog.json README.md CHANGELOG.md Awareness.md champions SHA256SUMS
+          git add .github/catalog.json README.md CHANGELOG.md Awareness.md champions SHA256SUMS
           if ! git diff --cached --quiet; then
             git commit -m "Refresh champion status and release history"
             git push origin HEAD:main

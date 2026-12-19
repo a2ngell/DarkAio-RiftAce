@@ -1,12 +1,11 @@
 *
 !/.gitignore
 !/.gitattributes
-!/AGENTS.md
 !/README.md
 !/CHANGELOG.md
 !/Awareness.md
 !/SHA256SUMS
-!/catalog.json
+!/.github/catalog.json
 !/champions/
 !/champions/*.md
 !/assets/

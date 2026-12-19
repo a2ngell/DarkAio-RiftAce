@@ -10,7 +10,7 @@ repo = 'https://github.com/a2ngell/DarkAio-RiftAce'
 site = Path('.github/site')
 out = Path('dist')
 out.mkdir(exist_ok=True)
-data = json.loads(Path('catalog.json').read_text(encoding='utf8'))
+data = json.loads(Path('.github/catalog.json').read_text(encoding='utf8'))
 roster = data['champions']
 names = {**roster, 'Awareness':'Awareness', 'General':'General'}
 types = {'Added':'🟢','Fixed':'🔧','Updated':'🔴','Known issue':'🟠'}
@@ -44,18 +44,14 @@ def safe(text):
 require(set(data)=={'champions','releases','status'} and roster and len(names)==len(roster)+2,'Invalid catalog')
 statuses = data['status']
 states = {
-    'Not playable': ('🔴', 'Do not use this champion in the current release. An update is planned.'),
-    'Not recommended': ('🟠', 'Review pending. We recommend waiting for an update.'),
-    'Preview': ('🟣', 'Preview only. In-game verification is still pending.'),
-    'Ready': ('🟢', 'Verified for this release.')
+    'Complete': ('🟢', 'Complete for the current release.'),
+    'Playable': ('🟢', 'Available to play. In-game checks are still in progress.'),
+    'In development': ('🟠', 'Work is ongoing. Expect changes in upcoming releases.'),
+    'Not playable': ('🔴', 'Unavailable in this release. An update is planned.')
 }
-progress = 'Completion tracks ten development and verification steps for the current update. Each step adds 10%. Check the status before playing.'
 require(set(statuses) == set(roster), 'Every champion needs a status')
 for who,name in roster.items():
-    info = statuses[who]
-    require(set(info) == {'state','completion'} and info['state'] in states and
-            type(info['completion']) is int and info['completion'] in range(0,101,10), 'Invalid status for '+who)
-    require(info['state'] != 'Ready' or info['completion'] == 100, 'Ready requires full verification')
+    require(statuses[who] in states,'Invalid status for '+who)
     require(re.fullmatch('[A-Za-z0-9]+',who) and re.fullmatch("[A-Za-z0-9 ']+",name),'Invalid champion name')
 previous = None
 for r in releases:
@@ -106,8 +102,8 @@ for name,v in files.items():
 require({p.name for p in Path('builds').iterdir()} == set(files),'Expected the two release plugins only')
 write('SHA256SUMS','\n'.join(checks))
 write(out/'tag',tag)
-unavailable = [roster[k] for k,d in statuses.items() if d['state']=='Not playable']
-warnings = ('**Not playable** · '+', '.join(unavailable)+'\n\n' if unavailable else '') + 'Check the [champion list]('+repo+'#champions) before playing. Champions marked **Not recommended** are awaiting review.'
+groups = {state: [who for who in roster if statuses[who]==state] for state in states}
+summary = '　·　'.join(f'{states[key][0]} **{key}** · {len(ids)}' for key,ids in groups.items() if ids)
 write(out/'notes.md',f"""## DarkAio RiftAce · {day(latest)}
 
 **Champion {cv}**　·　**Awareness {av}**　·　{len(roster)} champions
@@ -116,7 +112,7 @@ write(out/'notes.md',f"""## DarkAio RiftAce · {day(latest)}
 
 [Release history]({repo}/blob/main/CHANGELOG.md) · [Champion status]({repo}#champions)
 
-{warnings}
+{summary}
 
 Download **darkaio.rplug** for champions and **darkaio.awareness.rplug** for the standalone overlay.
 Open **DarkAio.html** in your browser to search by champion, status or change type.""")
@@ -130,21 +126,20 @@ write('Awareness.md',f"""[← Champions](README.md#champions)　/　[All changes
 
 {log("Awareness")}""")
 Path('champions').mkdir(exist_ok=True)
-gallery = []
+gallery = {}
 images = {}
 for who,name in roster.items():
     icon = f'assets/champions/{who}.png'
     art = f'assets/splash/{who}.jpg'
     images[who] = {'icon':uri(icon),'art':uri(art)}
-    pct = statuses[who]['completion']
-    state = statuses[who]['state']
+    state = statuses[who]
     badge, message = states[state]
-    link = f'[Download Champion {cv} ↓]({base}/darkaio.rplug)' if state in ('Ready','Preview') else '[Check all champion statuses](../README.md#champions)'
+    link = f'[Download Champion {cv} ↓]({base}/darkaio.rplug)' if state in ('Complete','Playable') else '[Check all champion statuses](../README.md#champions)'
     write(f'champions/{who}.md', f"""[← Champions](../README.md#champions)　/　[All changes](../CHANGELOG.md)
 
 # {name}
 
-{badge} **{state}**　·　**{pct}% complete**　·　{pct//10} of 10 steps
+{badge} **{state}**
 
 {message}
 
@@ -155,10 +150,20 @@ for who,name in roster.items():
 ## Latest changes
 
 {log(who)}""")
-    subtitle = f'{badge} {state}<br/>{pct}% complete'
-    gallery.append(f'<td align="center" width="16%"><a href="champions/{who}.md"><img src="{icon}" width="84" alt="{name}"/><br/><b>{name}</b></a><br/><sub>{subtitle}</sub></td>')
-gallery.append('<td align="center"><a href="Awareness.md"><img src="assets/mark.svg" width="78" alt="Awareness"/><br/><b>Awareness</b></a><br/><sub>v'+av+'</sub></td>')
-grid = '\n'.join('<tr>\n'+'\n'.join(gallery[i:i+6])+'\n</tr>' for i in range(0,len(gallery),6))
+    gallery[who] = f'<td align="center"><a href="champions/{who}.md"><img src="{icon}" width="84" alt="{name}"/><br/><b>{name}</b></a></td>'
+
+
+def section(state,ids):
+    badge = states[state][0]
+    title = f'### {badge} {state} · {len(ids)}'
+    if state == 'Not playable':
+        return title+'\n\n'+' · '.join(f'[{roster[k]}](champions/{k}.md)' for k in ids)+' — Update planned.'
+    cols = 5 if state=='In development' else 4
+    rows = ['<tr>\n'+'\n'.join(gallery[k] for k in ids[i:i+cols])+'\n</tr>' for i in range(0,len(ids),cols)]
+    return title+'\n\n<table>\n'+'\n'.join(rows)+'\n</table>'
+
+
+grid = '\n\n'.join(section(key,ids) for key,ids in groups.items() if ids)
 write('README.md',f"""![DarkAio RiftAce](assets/banner.svg)
 
 <div align="center">
@@ -176,7 +181,11 @@ write('README.md',f"""![DarkAio RiftAce](assets/banner.svg)
 
 [**Download interactive catalog ↗**]({base}/DarkAio.html)　·　[Verify files](SHA256SUMS)
 
-{warnings}
+## Champions
+
+Select a champion for updates, fixes and known issues.
+
+{grid}
 
 ## Latest changes　·　{day(latest)}
 
@@ -184,19 +193,9 @@ write('README.md',f"""![DarkAio RiftAce](assets/banner.svg)
 
 [Earlier updates and known issues →](CHANGELOG.md)
 
-## Champions
-
-Select a portrait for recent updates, fixes and known issues. {progress}
-
-🟣 **Preview** · In-game checks pending　 🟠 **Not recommended** · Update planned　 🔴 **Not playable** · Do not use
-
-<table>
-{grid}
-</table>
-
 ---
 
-<sub>DarkAio RiftAce · a2ngell · Champion art © Riot Games, [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon). DarkAio is an independent project and is not endorsed by Riot Games.</sub>""")
+<sub>DarkAio RiftAce · a2ngell · DarkAio is an independent project and is not endorsed by Riot Games.</sub>""")
 html = (site/'index.html').read_text(encoding='utf8')
 parts = dict(CV=cv,AV=av,DATE=day(latest),REPO=repo,BASE=base,MARK=uri('assets/mark.svg'),
              DATA=json.dumps({**data,'images':images,'states':states},ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))

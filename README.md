@@ -15,9 +15,55 @@
 
 [**Download interactive catalog ↗**](https://github.com/a2ngell/DarkAio-RiftAce/releases/download/v1.9.49-aw1.2.5/DarkAio.html)　·　[Verify files](SHA256SUMS)
 
-**Not playable** · Katarina
+## Champions
 
-Check the [champion list](https://github.com/a2ngell/DarkAio-RiftAce#champions) before playing. Champions marked **Not recommended** are awaiting review.
+Select a champion for updates, fixes and known issues.
+
+### 🟢 Playable · 7
+
+<table>
+<tr>
+<td align="center"><a href="champions/Ashe.md"><img src="assets/champions/Ashe.png" width="84" alt="Ashe"/><br/><b>Ashe</b></a></td>
+<td align="center"><a href="champions/Blitzcrank.md"><img src="assets/champions/Blitzcrank.png" width="84" alt="Blitzcrank"/><br/><b>Blitzcrank</b></a></td>
+<td align="center"><a href="champions/Brand.md"><img src="assets/champions/Brand.png" width="84" alt="Brand"/><br/><b>Brand</b></a></td>
+<td align="center"><a href="champions/Draven.md"><img src="assets/champions/Draven.png" width="84" alt="Draven"/><br/><b>Draven</b></a></td>
+</tr>
+<tr>
+<td align="center"><a href="champions/Ezreal.md"><img src="assets/champions/Ezreal.png" width="84" alt="Ezreal"/><br/><b>Ezreal</b></a></td>
+<td align="center"><a href="champions/Jinx.md"><img src="assets/champions/Jinx.png" width="84" alt="Jinx"/><br/><b>Jinx</b></a></td>
+<td align="center"><a href="champions/Kindred.md"><img src="assets/champions/Kindred.png" width="84" alt="Kindred"/><br/><b>Kindred</b></a></td>
+</tr>
+</table>
+
+### 🟠 In development · 15
+
+<table>
+<tr>
+<td align="center"><a href="champions/Darius.md"><img src="assets/champions/Darius.png" width="84" alt="Darius"/><br/><b>Darius</b></a></td>
+<td align="center"><a href="champions/Diana.md"><img src="assets/champions/Diana.png" width="84" alt="Diana"/><br/><b>Diana</b></a></td>
+<td align="center"><a href="champions/Kassadin.md"><img src="assets/champions/Kassadin.png" width="84" alt="Kassadin"/><br/><b>Kassadin</b></a></td>
+<td align="center"><a href="champions/Kayle.md"><img src="assets/champions/Kayle.png" width="84" alt="Kayle"/><br/><b>Kayle</b></a></td>
+<td align="center"><a href="champions/KogMaw.md"><img src="assets/champions/KogMaw.png" width="84" alt="Kog'Maw"/><br/><b>Kog'Maw</b></a></td>
+</tr>
+<tr>
+<td align="center"><a href="champions/Lillia.md"><img src="assets/champions/Lillia.png" width="84" alt="Lillia"/><br/><b>Lillia</b></a></td>
+<td align="center"><a href="champions/Rengar.md"><img src="assets/champions/Rengar.png" width="84" alt="Rengar"/><br/><b>Rengar</b></a></td>
+<td align="center"><a href="champions/Riven.md"><img src="assets/champions/Riven.png" width="84" alt="Riven"/><br/><b>Riven</b></a></td>
+<td align="center"><a href="champions/Sona.md"><img src="assets/champions/Sona.png" width="84" alt="Sona"/><br/><b>Sona</b></a></td>
+<td align="center"><a href="champions/Syndra.md"><img src="assets/champions/Syndra.png" width="84" alt="Syndra"/><br/><b>Syndra</b></a></td>
+</tr>
+<tr>
+<td align="center"><a href="champions/TwistedFate.md"><img src="assets/champions/TwistedFate.png" width="84" alt="Twisted Fate"/><br/><b>Twisted Fate</b></a></td>
+<td align="center"><a href="champions/Vayne.md"><img src="assets/champions/Vayne.png" width="84" alt="Vayne"/><br/><b>Vayne</b></a></td>
+<td align="center"><a href="champions/Viktor.md"><img src="assets/champions/Viktor.png" width="84" alt="Viktor"/><br/><b>Viktor</b></a></td>
+<td align="center"><a href="champions/Xayah.md"><img src="assets/champions/Xayah.png" width="84" alt="Xayah"/><br/><b>Xayah</b></a></td>
+<td align="center"><a href="champions/XinZhao.md"><img src="assets/champions/XinZhao.png" width="84" alt="Xin Zhao"/><br/><b>Xin Zhao</b></a></td>
+</tr>
+</table>
+
+### 🔴 Not playable · 1
+
+[Katarina](champions/Katarina.md) — Update planned.
 
 ## Latest changes　·　18 Dec 2026
 
@@ -29,47 +75,6 @@ Check the [champion list](https://github.com/a2ngell/DarkAio-RiftAce#champions) 
 
 [Earlier updates and known issues →](CHANGELOG.md)
 
-## Champions
-
-Select a portrait for recent updates, fixes and known issues. Completion tracks ten development and verification steps for the current update. Each step adds 10%. Check the status before playing.
-
-🟣 **Preview** · In-game checks pending　 🟠 **Not recommended** · Update planned　 🔴 **Not playable** · Do not use
-
-<table>
-<tr>
-<td align="center" width="16%"><a href="champions/Ashe.md"><img src="assets/champions/Ashe.png" width="84" alt="Ashe"/><br/><b>Ashe</b></a><br/><sub>🟣 Preview<br/>50% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Blitzcrank.md"><img src="assets/champions/Blitzcrank.png" width="84" alt="Blitzcrank"/><br/><b>Blitzcrank</b></a><br/><sub>🟣 Preview<br/>50% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Brand.md"><img src="assets/champions/Brand.png" width="84" alt="Brand"/><br/><b>Brand</b></a><br/><sub>🟣 Preview<br/>50% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Darius.md"><img src="assets/champions/Darius.png" width="84" alt="Darius"/><br/><b>Darius</b></a><br/><sub>🟠 Not recommended<br/>50% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Diana.md"><img src="assets/champions/Diana.png" width="84" alt="Diana"/><br/><b>Diana</b></a><br/><sub>🟠 Not recommended<br/>50% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Draven.md"><img src="assets/champions/Draven.png" width="84" alt="Draven"/><br/><b>Draven</b></a><br/><sub>🟣 Preview<br/>60% complete</sub></td>
-</tr>
-<tr>
-<td align="center" width="16%"><a href="champions/Ezreal.md"><img src="assets/champions/Ezreal.png" width="84" alt="Ezreal"/><br/><b>Ezreal</b></a><br/><sub>🟣 Preview<br/>70% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Jinx.md"><img src="assets/champions/Jinx.png" width="84" alt="Jinx"/><br/><b>Jinx</b></a><br/><sub>🟣 Preview<br/>60% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Kassadin.md"><img src="assets/champions/Kassadin.png" width="84" alt="Kassadin"/><br/><b>Kassadin</b></a><br/><sub>🟠 Not recommended<br/>10% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Katarina.md"><img src="assets/champions/Katarina.png" width="84" alt="Katarina"/><br/><b>Katarina</b></a><br/><sub>🔴 Not playable<br/>50% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Kayle.md"><img src="assets/champions/Kayle.png" width="84" alt="Kayle"/><br/><b>Kayle</b></a><br/><sub>🟠 Not recommended<br/>50% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Kindred.md"><img src="assets/champions/Kindred.png" width="84" alt="Kindred"/><br/><b>Kindred</b></a><br/><sub>🟣 Preview<br/>50% complete</sub></td>
-</tr>
-<tr>
-<td align="center" width="16%"><a href="champions/KogMaw.md"><img src="assets/champions/KogMaw.png" width="84" alt="Kog'Maw"/><br/><b>Kog'Maw</b></a><br/><sub>🟠 Not recommended<br/>10% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Lillia.md"><img src="assets/champions/Lillia.png" width="84" alt="Lillia"/><br/><b>Lillia</b></a><br/><sub>🟠 Not recommended<br/>50% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Rengar.md"><img src="assets/champions/Rengar.png" width="84" alt="Rengar"/><br/><b>Rengar</b></a><br/><sub>🟠 Not recommended<br/>50% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Riven.md"><img src="assets/champions/Riven.png" width="84" alt="Riven"/><br/><b>Riven</b></a><br/><sub>🟠 Not recommended<br/>10% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Sona.md"><img src="assets/champions/Sona.png" width="84" alt="Sona"/><br/><b>Sona</b></a><br/><sub>🟠 Not recommended<br/>20% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Syndra.md"><img src="assets/champions/Syndra.png" width="84" alt="Syndra"/><br/><b>Syndra</b></a><br/><sub>🟠 Not recommended<br/>10% complete</sub></td>
-</tr>
-<tr>
-<td align="center" width="16%"><a href="champions/TwistedFate.md"><img src="assets/champions/TwistedFate.png" width="84" alt="Twisted Fate"/><br/><b>Twisted Fate</b></a><br/><sub>🟠 Not recommended<br/>10% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Vayne.md"><img src="assets/champions/Vayne.png" width="84" alt="Vayne"/><br/><b>Vayne</b></a><br/><sub>🟠 Not recommended<br/>10% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Viktor.md"><img src="assets/champions/Viktor.png" width="84" alt="Viktor"/><br/><b>Viktor</b></a><br/><sub>🟠 Not recommended<br/>10% complete</sub></td>
-<td align="center" width="16%"><a href="champions/Xayah.md"><img src="assets/champions/Xayah.png" width="84" alt="Xayah"/><br/><b>Xayah</b></a><br/><sub>🟠 Not recommended<br/>10% complete</sub></td>
-<td align="center" width="16%"><a href="champions/XinZhao.md"><img src="assets/champions/XinZhao.png" width="84" alt="Xin Zhao"/><br/><b>Xin Zhao</b></a><br/><sub>🟠 Not recommended<br/>10% complete</sub></td>
-<td align="center"><a href="Awareness.md"><img src="assets/mark.svg" width="78" alt="Awareness"/><br/><b>Awareness</b></a><br/><sub>v1.2.5</sub></td>
-</tr>
-</table>
-
 ---
 
-<sub>DarkAio RiftAce · a2ngell · Champion art © Riot Games, [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon). DarkAio is an independent project and is not endorsed by Riot Games.</sub>
+<sub>DarkAio RiftAce · a2ngell · DarkAio is an independent project and is not endorsed by Riot Games.</sub>

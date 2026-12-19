@@ -2,9 +2,9 @@
 
 # Riven
 
-🟠 **Not recommended**　·　**10% complete**　·　1 of 10 steps
+🟠 **In development**
 
-Review pending. We recommend waiting for an update.
+Work is ongoing. Expect changes in upcoming releases.
 
 [Check all champion statuses](../README.md#champions)
 

@@ -10,30 +10,31 @@
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
   const norm = s => s.toLowerCase().replace(/[’'\s]/g,'')
   const history = id => all.filter(c => c.id===id)
+  const priority = Object.keys(states)
   const items = Object.keys(champions).sort((a,b) => {
     const idx = id => all.findIndex(c => c.id===id)
-    return (idx(a)<0?1e6:idx(a))-(idx(b)<0?1e6:idx(b))
+    return priority.indexOf(status[a])-priority.indexOf(status[b]) || (idx(a)<0?1e6:idx(a))-(idx(b)<0?1e6:idx(b))
   })
   const row = (c, link=false) => '<div class="row"><span class="kind k'+kinds.indexOf(c.kind)+'">'+esc(c.kind)+'</span>' +
       (link ? '<a href="#'+(c.id==='Awareness'?'hud':c.id==='General'?'top':'c-'+c.id)+'">'+esc(names[c.id])+' ↗</a>' : '') +
       '<span class="stamp">v'+c.version+' · '+c.date+'</span><p>'+esc(c.text)+'</p></div>'
   let filter='', selected=items[0]
   const picker=byId('status')
-  for(const key of Object.keys(states)) {
-    const count=items.filter(id=>status[id].state===key).length
+  for(const key of priority) {
+    const count=items.filter(id=>status[id]===key).length
     if(count) picker.add(new Option(key+' ('+count+')',key))
   }
   picker.onchange=()=>{refresh();byId('list').scrollTop=0}
-  const tone=id=>({'Not playable':'blocked','Not recommended':'pending',Preview:'preview',Ready:'ready'})[status[id].state]
+  const tone=id=>({'Not playable':'blocked','In development':'pending',Playable:'playable',Complete:'complete'})[status[id]]
   function refresh() {
     const query=norm(byId('search').value)
-    const visible=items.filter(id => (!picker.value || status[id].state===picker.value) && norm(names[id]).includes(query) && (!filter || history(id).some(c=>c.kind===filter)))
+    const visible=items.filter(id => (!picker.value || status[id]===picker.value) && norm(names[id]).includes(query) && (!filter || history(id).some(c=>c.kind===filter)))
     if(!visible.includes(selected)) selected=visible[0]
     byId('count').textContent = visible.length+' / '+items.length
     byId('roles').innerHTML=['',...kinds].map(k=>'<button aria-pressed="'+(filter===k)+'" data-type="'+k+'">'+(k||'All')+'</button>').join('')
     byId('list').innerHTML=visible.map(id=>{
-      const {completion,state}=status[id]
-      return '<button aria-pressed="'+(id===selected)+'" data-id="'+id+'"><img src="'+images[id].icon+'" alt=""><div class="meta '+tone(id)+'"><b>'+esc(names[id])+'</b><small>'+state+'</small><div class="meter"><progress max="100" value="'+completion+'"></progress>'+completion+'%</div></div></button>'
+      const state=status[id]
+      return '<button class="'+tone(id)+'" aria-pressed="'+(id===selected)+'" data-id="'+id+'"><img src="'+images[id].icon+'" alt=""><div class="meta"><b>'+esc(names[id])+'</b><small>'+state+'</small></div></button>'
     }).join('') || '<p>No matches. Try a different name or filter.</p>'
     detail()
   }
@@ -42,8 +43,8 @@
     byId('detail').hidden=!id
     if(!id) return
     const entries=history(id).filter(c=>!filter||c.kind===filter)
-    byId('detail').innerHTML='<div class="art"><div><div class="info"><span class="'+tone(id)+'">'+status[id].state+'</span> '+status[id].completion+'% complete</div><h3>'+
-        esc(names[id])+'</h3></div></div><div class="body"><div class="statusMsg '+tone(id)+'">'+states[status[id].state][1]+'</div>'+(entries.map(c=>row(c)).join('')||'<p>No individual patch notes yet. Check back after the next review.</p>')+'</div>'
+    byId('detail').innerHTML='<div class="art"><div><div class="info"><span class="'+tone(id)+'">'+status[id]+'</span></div><h3>'+
+        esc(names[id])+'</h3></div></div><div class="body"><div class="statusMsg '+tone(id)+'">'+states[status[id]][1]+'</div>'+(entries.map(c=>row(c)).join('')||'<p>No individual patch notes yet. Check back after the next review.</p>')+'</div>'
     document.querySelector('.art').style.backgroundImage='linear-gradient(transparent 25%, #101012 100%),url("'+images[id].art+'")'
     for(const b of byId('list').querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.id===id))
   }

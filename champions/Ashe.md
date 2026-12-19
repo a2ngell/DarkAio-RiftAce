@@ -2,9 +2,9 @@
 
 # Ashe
 
-🟣 **Preview**　·　**50% complete**　·　5 of 10 steps
+🟢 **Playable**
 
-Preview only. In-game verification is still pending.
+Available to play. In-game checks are still in progress.
 
 [Download Champion 1.9.49 ↓](https://github.com/a2ngell/DarkAio-RiftAce/releases/download/v1.9.49-aw1.2.5/darkaio.rplug)
 

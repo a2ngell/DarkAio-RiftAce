@@ -14,11 +14,10 @@ parser.add_argument('--note',nargs=3,action='append',metavar=('WHO','KIND','TEXT
 parser.add_argument('--source',type=Path,help='Verified DarkAIO checkout')
 parser.add_argument('--date',type=date.fromisoformat,default=date.today())
 parser.add_argument('--state',default='Keep current')
-parser.add_argument('--completion',default='Keep current')
 args = parser.parse_args()
 source = args.source.resolve() if args.source else None
 os.chdir(root)
-catalog = Path('catalog.json')
+catalog = Path('.github/catalog.json')
 data = json.loads(catalog.read_text(encoding='utf8'))
 head = data['releases'][0]
 pending = {}
@@ -53,14 +52,11 @@ print(json.dumps(ok))
     if pending:
         head = dict(**versions,date=args.date.isoformat(),changes=[])
         data['releases'].insert(0,head)
-if args.state != 'Keep current' or args.completion != 'Keep current':
+if args.state != 'Keep current':
     who = args.note[0][0]
     if len(args.note)!=1 or who not in data['status']:
         raise SystemExit('Status changes require exactly one champion note.')
-    if args.state != 'Keep current':
-        data['status'][who]['state']=args.state
-    if args.completion != 'Keep current':
-        data['status'][who]['completion']=int(args.completion)
+    data['status'][who]=args.state
 for note in reversed(args.note):
     if note not in head['changes']:
         head['changes'].insert(0,note)

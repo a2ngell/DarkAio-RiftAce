@@ -384,97 +384,28 @@
     }
   ],
   "status": {
-    "Ashe": {
-      "completion": 50,
-      "state": "Preview"
-    },
-    "Blitzcrank": {
-      "completion": 50,
-      "state": "Preview"
-    },
-    "Brand": {
-      "completion": 50,
-      "state": "Preview"
-    },
-    "Darius": {
-      "completion": 50,
-      "state": "Not recommended"
-    },
-    "Diana": {
-      "completion": 50,
-      "state": "Not recommended"
-    },
-    "Draven": {
-      "completion": 60,
-      "state": "Preview"
-    },
-    "Ezreal": {
-      "completion": 70,
-      "state": "Preview"
-    },
-    "Jinx": {
-      "completion": 60,
-      "state": "Preview"
-    },
-    "Kassadin": {
-      "completion": 10,
-      "state": "Not recommended"
-    },
-    "Katarina": {
-      "completion": 50,
-      "state": "Not playable"
-    },
-    "Kayle": {
-      "completion": 50,
-      "state": "Not recommended"
-    },
-    "Kindred": {
-      "completion": 50,
-      "state": "Preview"
-    },
-    "KogMaw": {
-      "completion": 10,
-      "state": "Not recommended"
-    },
-    "Lillia": {
-      "completion": 50,
-      "state": "Not recommended"
-    },
-    "Rengar": {
-      "completion": 50,
-      "state": "Not recommended"
-    },
-    "Riven": {
-      "completion": 10,
-      "state": "Not recommended"
-    },
-    "Sona": {
-      "completion": 20,
-      "state": "Not recommended"
-    },
-    "Syndra": {
-      "completion": 10,
-      "state": "Not recommended"
-    },
-    "TwistedFate": {
-      "completion": 10,
-      "state": "Not recommended"
-    },
-    "Vayne": {
-      "completion": 10,
-      "state": "Not recommended"
-    },
-    "Viktor": {
-      "completion": 10,
-      "state": "Not recommended"
-    },
-    "Xayah": {
-      "completion": 10,
-      "state": "Not recommended"
-    },
-    "XinZhao": {
-      "completion": 10,
-      "state": "Not recommended"
-    }
+    "Ashe": "Playable",
+    "Blitzcrank": "Playable",
+    "Brand": "Playable",
+    "Darius": "In development",
+    "Diana": "In development",
+    "Draven": "Playable",
+    "Ezreal": "Playable",
+    "Jinx": "Playable",
+    "Kassadin": "In development",
+    "Katarina": "Not playable",
+    "Kayle": "In development",
+    "Kindred": "Playable",
+    "KogMaw": "In development",
+    "Lillia": "In development",
+    "Rengar": "In development",
+    "Riven": "In development",
+    "Sona": "In development",
+    "Syndra": "In development",
+    "TwistedFate": "In development",
+    "Vayne": "In development",
+    "Viktor": "In development",
+    "Xayah": "In development",
+    "XinZhao": "In development"
   }
 }
