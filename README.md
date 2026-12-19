@@ -21,6 +21,7 @@ Check the [champion list](https://github.com/a2ngell/DarkAio-RiftAce#champions) 
 
 ## Latest changes　·　18 Dec 2026
 
+- 🟠 **[Katarina](champions/Katarina.md)** · Known issue — Katarina is currently not playable. An update is planned.
 - 🔴 **[Ezreal](champions/Ezreal.md)** · Updated — Defensive E now checks whether a nearby enemy is targeting you or closing in. It also considers facing, attack reach, and health. An enemy attacking someone else no longer triggers a blink by proximity alone.
 - 🔧 **[Ezreal](champions/Ezreal.md)** · Fixed — Automatic R and the “Killable with R” label include your W mark only if it will still be active when R lands.
 - 🟠 **[Ezreal](champions/Ezreal.md)** · Known issue — A basic attack from a stationary enemy can go undetected. Defensive E may also react late just after a dash.

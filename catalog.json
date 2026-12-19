@@ -31,6 +31,11 @@
       "date": "2026-12-18",
       "changes": [
         [
+          "Katarina",
+          "Known issue",
+          "Katarina is currently not playable. An update is planned."
+        ],
+        [
           "Ezreal",
           "Updated",
           "Defensive E now checks whether a nearby enemy is targeting you or closing in. It also considers facing, attack reach, and health. An enemy attacking someone else no longer triggers a blink by proximity alone."
